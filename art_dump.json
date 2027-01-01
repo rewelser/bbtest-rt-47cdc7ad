@@ -1,0 +1,40 @@
+{
+  "env_artifact_vars": {
+    "ACTIONS_RUNNER_ACTION_ARCHIVE_CACHE": "/opt/actionarchivecache",
+    "ACTIONS_RUNNER_RETURN_JOB_RESULT_FOR_HOSTED": "1",
+    "GITHUB_ARTIFACTS_LIST": "/home/runner/work/_temp/_runner_file_commands/artifacts_list_52dd52fa-8603-41a6-8fca-ec8cf0cef63e",
+    "GITHUB_ACTIONS": "true",
+    "ACTIONS_ORCHESTRATION_ID": "0b0dcd6e-fa63-80d8-a934-9db19a9b2282.dump.__default",
+    "GITHUB_ARTIFACTS": "/home/runner/work/_temp/_runner_file_commands/artifacts_52dd52fa-8603-41a6-8fca-ec8cf0cef63e"
+  },
+  "GITHUB_ARTIFACTS": "/home/runner/work/_temp/_runner_file_commands/artifacts_52dd52fa-8603-41a6-8fca-ec8cf0cef63e",
+  "GITHUB_ARTIFACTS_stat": {
+    "size": 0,
+    "mode": "0o100644"
+  },
+  "GITHUB_ARTIFACTS_content": "",
+  "GITHUB_ARTIFACTS_LIST": "/home/runner/work/_temp/_runner_file_commands/artifacts_list_52dd52fa-8603-41a6-8fca-ec8cf0cef63e",
+  "GITHUB_ARTIFACTS_LIST_stat": {
+    "size": 27,
+    "mode": "0o100644"
+  },
+  "GITHUB_ARTIFACTS_LIST_content": "{\"version\":1,\"subjects\":[]}",
+  "dir_listing": [
+    "add_path_52dd52fa-8603-41a6-8fca-ec8cf0cef63e",
+    "artifacts_52dd52fa-8603-41a6-8fca-ec8cf0cef63e",
+    "artifacts_list_52dd52fa-8603-41a6-8fca-ec8cf0cef63e",
+    "save_state_52dd52fa-8603-41a6-8fca-ec8cf0cef63e",
+    "set_env_52dd52fa-8603-41a6-8fca-ec8cf0cef63e",
+    "set_output_52dd52fa-8603-41a6-8fca-ec8cf0cef63e",
+    "step_summary_52dd52fa-8603-41a6-8fca-ec8cf0cef63e"
+  ],
+  "runner_file_commands_ls": [
+    "/home/runner/work/_temp/_runner_file_commands/add_path_52dd52fa-8603-41a6-8fca-ec8cf0cef63e",
+    "/home/runner/work/_temp/_runner_file_commands/artifacts_52dd52fa-8603-41a6-8fca-ec8cf0cef63e",
+    "/home/runner/work/_temp/_runner_file_commands/artifacts_list_52dd52fa-8603-41a6-8fca-ec8cf0cef63e",
+    "/home/runner/work/_temp/_runner_file_commands/save_state_52dd52fa-8603-41a6-8fca-ec8cf0cef63e",
+    "/home/runner/work/_temp/_runner_file_commands/set_env_52dd52fa-8603-41a6-8fca-ec8cf0cef63e",
+    "/home/runner/work/_temp/_runner_file_commands/set_output_52dd52fa-8603-41a6-8fca-ec8cf0cef63e",
+    "/home/runner/work/_temp/_runner_file_commands/step_summary_52dd52fa-8603-41a6-8fca-ec8cf0cef63e"
+  ]
+}
