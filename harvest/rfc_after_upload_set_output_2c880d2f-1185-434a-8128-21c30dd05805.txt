@@ -1,0 +1,7 @@
+/home/runner/work/_temp/_runner_file_commands/set_output_2c880d2f-1185-434a-8128-21c30dd05805
+commit<<ghadelimiter_d0966356-5527-4ada-84a4-ba9606101faf
+1dab164505bfd32a3dd343ae27a800bf66bf8d85
+ghadelimiter_d0966356-5527-4ada-84a4-ba9606101faf
+ref<<ghadelimiter_327dd2b9-d4f9-472c-96bc-96521efdcecf
+refs/heads/bbtest-rt-47cdc7ad-e
+ghadelimiter_327dd2b9-d4f9-472c-96bc-96521efdcecf
