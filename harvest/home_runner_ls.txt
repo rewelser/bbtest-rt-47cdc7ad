@@ -1,0 +1,17 @@
+total 60
+drwxr-x---  11 runner runner 4096 Jan  1 14:26 .
+drwxr-xr-x+  5 root   root   4096 Dec 20 22:08 ..
+-rw-r--r--   1 runner runner  220 Feb 13  2026 .bash_logout
+-rw-r--r--   1 runner runner   67 Dec 20 21:32 .bash_profile
+-rw-r--r--   1 runner runner 3771 Feb 13  2026 .bashrc
+drwxr-xr-x   3 runner runner 4096 Dec 20 21:34 .cargo
+drwxr-xr-x   2 runner runner 4096 Dec 20 21:33 .composer
+drwxr-xr-x   3 runner runner 4096 Dec 20 21:10 .config
+drwxr-xr-x   2 runner docker 4096 Dec 20 22:10 .docker
+drwxr-xr-x   3 runner runner 4096 Dec 20 21:21 .dotnet
+lrwxrwxrwx   1 runner runner   17 Dec 20 21:29 .ghcup -> /usr/local/.ghcup
+drwxr-xr-x   5 runner runner 4096 Dec 20 21:32 .nvm
+-rw-r--r--   1 runner runner  807 Feb 13  2026 .profile
+drwxr-xr-x   6 runner runner 4096 Dec 20 21:34 .rustup
+drwxr-xr-x   3 runner runner 4096 Jan  1 14:24 actions-runner
+drwxr-xr-x   6 runner runner 4096 Jan  1 14:26 work
