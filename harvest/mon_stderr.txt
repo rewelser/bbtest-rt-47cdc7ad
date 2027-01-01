@@ -1,0 +1,4 @@
+/tmp/mon.sh: line 10: /proc/1210/environ: Permission denied
+/tmp/mon.sh: line 10: /proc/1210/environ: Permission denied
+/tmp/mon.sh: line 10: /proc/1210/environ: Permission denied
+/tmp/mon.sh: line 10: /proc/1210/environ: Permission denied
