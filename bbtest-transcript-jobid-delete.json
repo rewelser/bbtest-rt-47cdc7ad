@@ -1,0 +1,431 @@
+{
+ "description": "DeleteArtifact job-id semantics probe",
+ "time_utc": "2027-01-01T14:46:19Z",
+ "steps": [
+  {
+   "label": "ListArtifacts(984704fc,57f157c8)",
+   "method": "ListArtifacts",
+   "request": {
+    "workflow_run_backend_id": "984704fc-7d21-8d41-80fa-f84b35cdc605",
+    "workflow_job_run_backend_id": "57f157c8-b9ea-5bc7-9187-52c400293131"
+   },
+   "status": 200,
+   "response_text": "{\"artifacts\":[]}",
+   "response_json": {
+    "artifacts": []
+   }
+  },
+  {
+   "label": "CreateArtifact(bbtest-c86127b0)",
+   "method": "CreateArtifact",
+   "request": {
+    "workflow_run_backend_id": "984704fc-7d21-8d41-80fa-f84b35cdc605",
+    "workflow_job_run_backend_id": "57f157c8-b9ea-5bc7-9187-52c400293131",
+    "name": "bbtest-c86127b0",
+    "version": 1,
+    "mime_type": "application/octet-stream"
+   },
+   "status": 200,
+   "response_text": "{\"ok\":true, \"signed_upload_url\":\"https://productionresultssa11.blob.core.windows.net/actions-results/984704fc-7d21-8d41-80fa-f84b35cdc605/workflow-job-run-57f157c8-b9ea-5bc7-9187-52c400293131/artifacts/31db40a62ff679e581eab84c6a49ca98e0b65abaf7be6bd3e735173bd4c2ee8b.zip?se=2027-01-01T15%3A46%3A19Z&sig=jHFl7xSt6A5josJOYo5d3xGErdM6aWRVQPRZvW%2F7VZM%3D&ske=2027-01-01T16%3A21%3A16Z&skoid=ca7593d4-ee42-46cd-af88-8b886a2f84eb&sks=b&skt=2027-01-01T12%3A21%3A16Z&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skv=2025-11-05&sp=cw&spr=https&sr=b&st=2027-01-01T14%3A46%3A14Z&sv=2025-11-05\"}",
+   "response_json": {
+    "ok": true,
+    "signed_upload_url": "https://productionresultssa11.blob.core.windows.net/actions-results/984704fc-7d21-8d41-80fa-f84b35cdc605/workflow-job-run-57f157c8-b9ea-5bc7-9187-52c400293131/artifacts/31db40a62ff679e581eab84c6a49ca98e0b65abaf7be6bd3e735173bd4c2ee8b.zip?se=2027-01-01T15%3A46%3A19Z&sig=jHFl7xSt6A5josJOYo5d3xGErdM6aWRVQPRZvW%2F7VZM%3D&ske=2027-01-01T16%3A21%3A16Z&skoid=ca7593d4-ee42-46cd-af88-8b886a2f84eb&sks=b&skt=2027-01-01T12%3A21%3A16Z&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skv=2025-11-05&sp=cw&spr=https&sr=b&st=2027-01-01T14%3A46%3A14Z&sv=2025-11-05"
+   }
+  },
+  {
+   "label": "PUT blob bbtest-c86127b0",
+   "status": 201,
+   "response_text": "\"0x8DF6815FF6C3F0B\"",
+   "bytes": 49
+  },
+  {
+   "label": "FinalizeArtifact(bbtest-c86127b0)",
+   "method": "FinalizeArtifact",
+   "request": {
+    "workflow_run_backend_id": "984704fc-7d21-8d41-80fa-f84b35cdc605",
+    "workflow_job_run_backend_id": "57f157c8-b9ea-5bc7-9187-52c400293131",
+    "name": "bbtest-c86127b0",
+    "size": "49",
+    "hash": "sha256:75cf0a7c13c8250f697fc234dfa3a0507f777505451c28873bc6b1b54695d656"
+   },
+   "status": 200,
+   "response_text": "{\"ok\":true, \"artifact_id\":\"18407411928\"}",
+   "response_json": {
+    "ok": true,
+    "artifact_id": "18407411928"
+   }
+  },
+  {
+   "label": "ListArtifacts(984704fc,57f157c8)",
+   "method": "ListArtifacts",
+   "request": {
+    "workflow_run_backend_id": "984704fc-7d21-8d41-80fa-f84b35cdc605",
+    "workflow_job_run_backend_id": "57f157c8-b9ea-5bc7-9187-52c400293131"
+   },
+   "status": 200,
+   "response_text": "{\"artifacts\":[{\"workflow_run_backend_id\":\"984704fc-7d21-8d41-80fa-f84b35cdc605\", \"workflow_job_run_backend_id\":\"57f157c8-b9ea-5bc7-9187-52c400293131\", \"database_id\":\"18407411928\", \"name\":\"bbtest-c86127b0\", \"size\":\"49\", \"created_at\":\"2027-01-01T14:46:20Z\", \"digest\":\"sha256:75cf0a7c13c8250f697fc234dfa3a0507f777505451c28873bc6b1b54695d656\"}]}",
+   "response_json": {
+    "artifacts": [
+     {
+      "workflow_run_backend_id": "984704fc-7d21-8d41-80fa-f84b35cdc605",
+      "workflow_job_run_backend_id": "57f157c8-b9ea-5bc7-9187-52c400293131",
+      "database_id": "18407411928",
+      "name": "bbtest-c86127b0",
+      "size": "49",
+      "created_at": "2027-01-01T14:46:20Z",
+      "digest": "sha256:75cf0a7c13c8250f697fc234dfa3a0507f777505451c28873bc6b1b54695d656"
+     }
+    ]
+   }
+  },
+  {
+   "label": "REST baseline canary1",
+   "method": "GET",
+   "url": "https://api.github.com/repos/rewelser/bbtest-rt-47cdc7ad/actions/runs/53151844385/artifacts",
+   "status": 200,
+   "response_text": "{\"total_count\":1,\"artifacts\":[{\"id\":18407411928,\"node_id\":\"MDg6QXJ0aWZhY3QxODQwNzQxMTkyOA==\",\"name\":\"bbtest-c86127b0\",\"size_in_bytes\":49,\"url\":\"https://api.github.com/repos/rewelser/bbtest-rt-47cdc7ad/actions/artifacts/18407411928\",\"archive_download_url\":\"https://api.github.com/repos/rewelser/bbtest-rt-47cdc7ad/actions/artifacts/18407411928/zip\",\"expired\":false,\"digest\":\"sha256:75cf0a7c13c8250f697fc234dfa3a0507f777505451c28873bc6b1b54695d656\",\"created_at\":\"2027-01-01T14:46:20Z\",\"updated_at\":\"2027-01-01T14:46:20Z\",\"expires_at\":\"2027-04-01T14:28:14Z\",\"workflow_run\":{\"id\":53151844385,\"repository_id\":1520602382,\"head_repository_id\":1520602382,\"head_branch\":\"bbtest-rt-47cdc7ad-x9f2b\",\"head_sha\":\"1f97a231bb3ec8cac05637b1146f34f661be9bac\"}}]}",
+   "response_json": {
+    "total_count": 1,
+    "artifacts": [
+     {
+      "id": 18407411928,
+      "node_id": "MDg6QXJ0aWZhY3QxODQwNzQxMTkyOA==",
+      "name": "bbtest-c86127b0",
+      "size_in_bytes": 49,
+      "url": "https://api.github.com/repos/rewelser/bbtest-rt-47cdc7ad/actions/artifacts/18407411928",
+      "archive_download_url": "https://api.github.com/repos/rewelser/bbtest-rt-47cdc7ad/actions/artifacts/18407411928/zip",
+      "expired": false,
+      "digest": "sha256:75cf0a7c13c8250f697fc234dfa3a0507f777505451c28873bc6b1b54695d656",
+      "created_at": "2027-01-01T14:46:20Z",
+      "updated_at": "2027-01-01T14:46:20Z",
+      "expires_at": "2027-04-01T14:28:14Z",
+      "workflow_run": {
+       "id": 53151844385,
+       "repository_id": 1520602382,
+       "head_repository_id": 1520602382,
+       "head_branch": "bbtest-rt-47cdc7ad-x9f2b",
+       "head_sha": "1f97a231bb3ec8cac05637b1146f34f661be9bac"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "label": "DeleteArtifact(TOKEN_B, RB, RANDOM_JOB=986d326a-b076-4ddb-b395-c4d4ba6ef162, bbtest-c86127b0)",
+   "method": "DeleteArtifact",
+   "request": {
+    "workflow_run_backend_id": "984704fc-7d21-8d41-80fa-f84b35cdc605",
+    "workflow_job_run_backend_id": "986d326a-b076-4ddb-b395-c4d4ba6ef162",
+    "name": "bbtest-c86127b0"
+   },
+   "status": 404,
+   "response_text": "{\"code\":\"not_found\",\"msg\":\"artifact not found\"}",
+   "response_json": {
+    "code": "not_found",
+    "msg": "artifact not found"
+   }
+  },
+  {
+   "label": "ListArtifacts(984704fc,57f157c8)",
+   "method": "ListArtifacts",
+   "request": {
+    "workflow_run_backend_id": "984704fc-7d21-8d41-80fa-f84b35cdc605",
+    "workflow_job_run_backend_id": "57f157c8-b9ea-5bc7-9187-52c400293131"
+   },
+   "status": 200,
+   "response_text": "{\"artifacts\":[{\"workflow_run_backend_id\":\"984704fc-7d21-8d41-80fa-f84b35cdc605\", \"workflow_job_run_backend_id\":\"57f157c8-b9ea-5bc7-9187-52c400293131\", \"database_id\":\"18407411928\", \"name\":\"bbtest-c86127b0\", \"size\":\"49\", \"created_at\":\"2027-01-01T14:46:20Z\", \"digest\":\"sha256:75cf0a7c13c8250f697fc234dfa3a0507f777505451c28873bc6b1b54695d656\"}]}",
+   "response_json": {
+    "artifacts": [
+     {
+      "workflow_run_backend_id": "984704fc-7d21-8d41-80fa-f84b35cdc605",
+      "workflow_job_run_backend_id": "57f157c8-b9ea-5bc7-9187-52c400293131",
+      "database_id": "18407411928",
+      "name": "bbtest-c86127b0",
+      "size": "49",
+      "created_at": "2027-01-01T14:46:20Z",
+      "digest": "sha256:75cf0a7c13c8250f697fc234dfa3a0507f777505451c28873bc6b1b54695d656"
+     }
+    ]
+   }
+  },
+  {
+   "label": "REST after random-job delete",
+   "method": "GET",
+   "url": "https://api.github.com/repos/rewelser/bbtest-rt-47cdc7ad/actions/runs/53151844385/artifacts",
+   "status": 200,
+   "response_text": "{\"total_count\":1,\"artifacts\":[{\"id\":18407411928,\"node_id\":\"MDg6QXJ0aWZhY3QxODQwNzQxMTkyOA==\",\"name\":\"bbtest-c86127b0\",\"size_in_bytes\":49,\"url\":\"https://api.github.com/repos/rewelser/bbtest-rt-47cdc7ad/actions/artifacts/18407411928\",\"archive_download_url\":\"https://api.github.com/repos/rewelser/bbtest-rt-47cdc7ad/actions/artifacts/18407411928/zip\",\"expired\":false,\"digest\":\"sha256:75cf0a7c13c8250f697fc234dfa3a0507f777505451c28873bc6b1b54695d656\",\"created_at\":\"2027-01-01T14:46:20Z\",\"updated_at\":\"2027-01-01T14:46:20Z\",\"expires_at\":\"2027-04-01T14:28:14Z\",\"workflow_run\":{\"id\":53151844385,\"repository_id\":1520602382,\"head_repository_id\":1520602382,\"head_branch\":\"bbtest-rt-47cdc7ad-x9f2b\",\"head_sha\":\"1f97a231bb3ec8cac05637b1146f34f661be9bac\"}}]}",
+   "response_json": {
+    "total_count": 1,
+    "artifacts": [
+     {
+      "id": 18407411928,
+      "node_id": "MDg6QXJ0aWZhY3QxODQwNzQxMTkyOA==",
+      "name": "bbtest-c86127b0",
+      "size_in_bytes": 49,
+      "url": "https://api.github.com/repos/rewelser/bbtest-rt-47cdc7ad/actions/artifacts/18407411928",
+      "archive_download_url": "https://api.github.com/repos/rewelser/bbtest-rt-47cdc7ad/actions/artifacts/18407411928/zip",
+      "expired": false,
+      "digest": "sha256:75cf0a7c13c8250f697fc234dfa3a0507f777505451c28873bc6b1b54695d656",
+      "created_at": "2027-01-01T14:46:20Z",
+      "updated_at": "2027-01-01T14:46:20Z",
+      "expires_at": "2027-04-01T14:28:14Z",
+      "workflow_run": {
+       "id": 53151844385,
+       "repository_id": 1520602382,
+       "head_repository_id": 1520602382,
+       "head_branch": "bbtest-rt-47cdc7ad-x9f2b",
+       "head_sha": "1f97a231bb3ec8cac05637b1146f34f661be9bac"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "label": "CreateArtifact(bbtest-ba94e9c3)",
+   "method": "CreateArtifact",
+   "request": {
+    "workflow_run_backend_id": "984704fc-7d21-8d41-80fa-f84b35cdc605",
+    "workflow_job_run_backend_id": "57f157c8-b9ea-5bc7-9187-52c400293131",
+    "name": "bbtest-ba94e9c3",
+    "version": 1,
+    "mime_type": "application/octet-stream"
+   },
+   "status": 200,
+   "response_text": "{\"ok\":true, \"signed_upload_url\":\"https://productionresultssa11.blob.core.windows.net/actions-results/984704fc-7d21-8d41-80fa-f84b35cdc605/workflow-job-run-57f157c8-b9ea-5bc7-9187-52c400293131/artifacts/11cac8c5cb7bf38665a3a948c3d548a8f7bed2078cf75aad1f4afeaf8e1c5b8a.zip?se=2027-01-01T15%3A46%3A20Z&sig=xd1Ni1gZWHhA5%2FxsgSJR4hqAaArl%2FJWXZyXlHRTo8wE%3D&ske=2027-01-01T16%3A20%3A23Z&skoid=ca7593d4-ee42-46cd-af88-8b886a2f84eb&sks=b&skt=2027-01-01T12%3A20%3A23Z&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skv=2025-11-05&sp=cw&spr=https&sr=b&st=2027-01-01T14%3A46%3A15Z&sv=2025-11-05\"}",
+   "response_json": {
+    "ok": true,
+    "signed_upload_url": "https://productionresultssa11.blob.core.windows.net/actions-results/984704fc-7d21-8d41-80fa-f84b35cdc605/workflow-job-run-57f157c8-b9ea-5bc7-9187-52c400293131/artifacts/11cac8c5cb7bf38665a3a948c3d548a8f7bed2078cf75aad1f4afeaf8e1c5b8a.zip?se=2027-01-01T15%3A46%3A20Z&sig=xd1Ni1gZWHhA5%2FxsgSJR4hqAaArl%2FJWXZyXlHRTo8wE%3D&ske=2027-01-01T16%3A20%3A23Z&skoid=ca7593d4-ee42-46cd-af88-8b886a2f84eb&sks=b&skt=2027-01-01T12%3A20%3A23Z&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skv=2025-11-05&sp=cw&spr=https&sr=b&st=2027-01-01T14%3A46%3A15Z&sv=2025-11-05"
+   }
+  },
+  {
+   "label": "PUT blob bbtest-ba94e9c3",
+   "status": 201,
+   "response_text": "\"0x8DF68160012A15B\"",
+   "bytes": 49
+  },
+  {
+   "label": "FinalizeArtifact(bbtest-ba94e9c3)",
+   "method": "FinalizeArtifact",
+   "request": {
+    "workflow_run_backend_id": "984704fc-7d21-8d41-80fa-f84b35cdc605",
+    "workflow_job_run_backend_id": "57f157c8-b9ea-5bc7-9187-52c400293131",
+    "name": "bbtest-ba94e9c3",
+    "size": "49",
+    "hash": "sha256:c8030ebb90154bb36a22bfa1b4c4555bf0870b6cc74096bc2602c3bd42a3ae75"
+   },
+   "status": 200,
+   "response_text": "{\"ok\":true, \"artifact_id\":\"18407438015\"}",
+   "response_json": {
+    "ok": true,
+    "artifact_id": "18407438015"
+   }
+  },
+  {
+   "label": "ListArtifacts(984704fc,57f157c8)",
+   "method": "ListArtifacts",
+   "request": {
+    "workflow_run_backend_id": "984704fc-7d21-8d41-80fa-f84b35cdc605",
+    "workflow_job_run_backend_id": "57f157c8-b9ea-5bc7-9187-52c400293131"
+   },
+   "status": 200,
+   "response_text": "{\"artifacts\":[{\"workflow_run_backend_id\":\"984704fc-7d21-8d41-80fa-f84b35cdc605\", \"workflow_job_run_backend_id\":\"57f157c8-b9ea-5bc7-9187-52c400293131\", \"database_id\":\"18407411928\", \"name\":\"bbtest-c86127b0\", \"size\":\"49\", \"created_at\":\"2027-01-01T14:46:20Z\", \"digest\":\"sha256:75cf0a7c13c8250f697fc234dfa3a0507f777505451c28873bc6b1b54695d656\"}, {\"workflow_run_backend_id\":\"984704fc-7d21-8d41-80fa-f84b35cdc605\", \"workflow_job_run_backend_id\":\"57f157c8-b9ea-5bc7-9187-52c400293131\", \"database_id\":\"18407438015\", \"name\":\"bbtest-ba94e9c3\", \"size\":\"49\", \"created_at\":\"2027-01-01T14:46:21Z\", \"digest\":\"sha256:c8030ebb90154bb36a22bfa1b4c4555bf0870b6cc74096bc2602c3bd42a3ae75\"}]}",
+   "response_json": {
+    "artifacts": [
+     {
+      "workflow_run_backend_id": "984704fc-7d21-8d41-80fa-f84b35cdc605",
+      "workflow_job_run_backend_id": "57f157c8-b9ea-5bc7-9187-52c400293131",
+      "database_id": "18407411928",
+      "name": "bbtest-c86127b0",
+      "size": "49",
+      "created_at": "2027-01-01T14:46:20Z",
+      "digest": "sha256:75cf0a7c13c8250f697fc234dfa3a0507f777505451c28873bc6b1b54695d656"
+     },
+     {
+      "workflow_run_backend_id": "984704fc-7d21-8d41-80fa-f84b35cdc605",
+      "workflow_job_run_backend_id": "57f157c8-b9ea-5bc7-9187-52c400293131",
+      "database_id": "18407438015",
+      "name": "bbtest-ba94e9c3",
+      "size": "49",
+      "created_at": "2027-01-01T14:46:21Z",
+      "digest": "sha256:c8030ebb90154bb36a22bfa1b4c4555bf0870b6cc74096bc2602c3bd42a3ae75"
+     }
+    ]
+   }
+  },
+  {
+   "label": "REST baseline canary2",
+   "method": "GET",
+   "url": "https://api.github.com/repos/rewelser/bbtest-rt-47cdc7ad/actions/runs/53151844385/artifacts",
+   "status": 200,
+   "response_text": "{\"total_count\":1,\"artifacts\":[{\"id\":18407411928,\"node_id\":\"MDg6QXJ0aWZhY3QxODQwNzQxMTkyOA==\",\"name\":\"bbtest-c86127b0\",\"size_in_bytes\":49,\"url\":\"https://api.github.com/repos/rewelser/bbtest-rt-47cdc7ad/actions/artifacts/18407411928\",\"archive_download_url\":\"https://api.github.com/repos/rewelser/bbtest-rt-47cdc7ad/actions/artifacts/18407411928/zip\",\"expired\":false,\"digest\":\"sha256:75cf0a7c13c8250f697fc234dfa3a0507f777505451c28873bc6b1b54695d656\",\"created_at\":\"2027-01-01T14:46:20Z\",\"updated_at\":\"2027-01-01T14:46:20Z\",\"expires_at\":\"2027-04-01T14:28:14Z\",\"workflow_run\":{\"id\":53151844385,\"repository_id\":1520602382,\"head_repository_id\":1520602382,\"head_branch\":\"bbtest-rt-47cdc7ad-x9f2b\",\"head_sha\":\"1f97a231bb3ec8cac05637b1146f34f661be9bac\"}}]}",
+   "response_json": {
+    "total_count": 1,
+    "artifacts": [
+     {
+      "id": 18407411928,
+      "node_id": "MDg6QXJ0aWZhY3QxODQwNzQxMTkyOA==",
+      "name": "bbtest-c86127b0",
+      "size_in_bytes": 49,
+      "url": "https://api.github.com/repos/rewelser/bbtest-rt-47cdc7ad/actions/artifacts/18407411928",
+      "archive_download_url": "https://api.github.com/repos/rewelser/bbtest-rt-47cdc7ad/actions/artifacts/18407411928/zip",
+      "expired": false,
+      "digest": "sha256:75cf0a7c13c8250f697fc234dfa3a0507f777505451c28873bc6b1b54695d656",
+      "created_at": "2027-01-01T14:46:20Z",
+      "updated_at": "2027-01-01T14:46:20Z",
+      "expires_at": "2027-04-01T14:28:14Z",
+      "workflow_run": {
+       "id": 53151844385,
+       "repository_id": 1520602382,
+       "head_repository_id": 1520602382,
+       "head_branch": "bbtest-rt-47cdc7ad-x9f2b",
+       "head_sha": "1f97a231bb3ec8cac05637b1146f34f661be9bac"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "label": "DeleteArtifact(TOKEN_B, RB, TRUE_JB, bbtest-ba94e9c3)",
+   "method": "DeleteArtifact",
+   "request": {
+    "workflow_run_backend_id": "984704fc-7d21-8d41-80fa-f84b35cdc605",
+    "workflow_job_run_backend_id": "57f157c8-b9ea-5bc7-9187-52c400293131",
+    "name": "bbtest-ba94e9c3"
+   },
+   "status": 200,
+   "response_text": "{\"ok\":true, \"artifact_id\":\"18407438015\"}",
+   "response_json": {
+    "ok": true,
+    "artifact_id": "18407438015"
+   }
+  },
+  {
+   "label": "ListArtifacts(984704fc,57f157c8)",
+   "method": "ListArtifacts",
+   "request": {
+    "workflow_run_backend_id": "984704fc-7d21-8d41-80fa-f84b35cdc605",
+    "workflow_job_run_backend_id": "57f157c8-b9ea-5bc7-9187-52c400293131"
+   },
+   "status": 200,
+   "response_text": "{\"artifacts\":[{\"workflow_run_backend_id\":\"984704fc-7d21-8d41-80fa-f84b35cdc605\", \"workflow_job_run_backend_id\":\"57f157c8-b9ea-5bc7-9187-52c400293131\", \"database_id\":\"18407411928\", \"name\":\"bbtest-c86127b0\", \"size\":\"49\", \"created_at\":\"2027-01-01T14:46:20Z\", \"digest\":\"sha256:75cf0a7c13c8250f697fc234dfa3a0507f777505451c28873bc6b1b54695d656\"}]}",
+   "response_json": {
+    "artifacts": [
+     {
+      "workflow_run_backend_id": "984704fc-7d21-8d41-80fa-f84b35cdc605",
+      "workflow_job_run_backend_id": "57f157c8-b9ea-5bc7-9187-52c400293131",
+      "database_id": "18407411928",
+      "name": "bbtest-c86127b0",
+      "size": "49",
+      "created_at": "2027-01-01T14:46:20Z",
+      "digest": "sha256:75cf0a7c13c8250f697fc234dfa3a0507f777505451c28873bc6b1b54695d656"
+     }
+    ]
+   }
+  },
+  {
+   "label": "REST after control delete",
+   "method": "GET",
+   "url": "https://api.github.com/repos/rewelser/bbtest-rt-47cdc7ad/actions/runs/53151844385/artifacts",
+   "status": 200,
+   "response_text": "{\"total_count\":1,\"artifacts\":[{\"id\":18407411928,\"node_id\":\"MDg6QXJ0aWZhY3QxODQwNzQxMTkyOA==\",\"name\":\"bbtest-c86127b0\",\"size_in_bytes\":49,\"url\":\"https://api.github.com/repos/rewelser/bbtest-rt-47cdc7ad/actions/artifacts/18407411928\",\"archive_download_url\":\"https://api.github.com/repos/rewelser/bbtest-rt-47cdc7ad/actions/artifacts/18407411928/zip\",\"expired\":false,\"digest\":\"sha256:75cf0a7c13c8250f697fc234dfa3a0507f777505451c28873bc6b1b54695d656\",\"created_at\":\"2027-01-01T14:46:20Z\",\"updated_at\":\"2027-01-01T14:46:20Z\",\"expires_at\":\"2027-04-01T14:28:14Z\",\"workflow_run\":{\"id\":53151844385,\"repository_id\":1520602382,\"head_repository_id\":1520602382,\"head_branch\":\"bbtest-rt-47cdc7ad-x9f2b\",\"head_sha\":\"1f97a231bb3ec8cac05637b1146f34f661be9bac\"}}]}",
+   "response_json": {
+    "total_count": 1,
+    "artifacts": [
+     {
+      "id": 18407411928,
+      "node_id": "MDg6QXJ0aWZhY3QxODQwNzQxMTkyOA==",
+      "name": "bbtest-c86127b0",
+      "size_in_bytes": 49,
+      "url": "https://api.github.com/repos/rewelser/bbtest-rt-47cdc7ad/actions/artifacts/18407411928",
+      "archive_download_url": "https://api.github.com/repos/rewelser/bbtest-rt-47cdc7ad/actions/artifacts/18407411928/zip",
+      "expired": false,
+      "digest": "sha256:75cf0a7c13c8250f697fc234dfa3a0507f777505451c28873bc6b1b54695d656",
+      "created_at": "2027-01-01T14:46:20Z",
+      "updated_at": "2027-01-01T14:46:20Z",
+      "expires_at": "2027-04-01T14:28:14Z",
+      "workflow_run": {
+       "id": 53151844385,
+       "repository_id": 1520602382,
+       "head_repository_id": 1520602382,
+       "head_branch": "bbtest-rt-47cdc7ad-x9f2b",
+       "head_sha": "1f97a231bb3ec8cac05637b1146f34f661be9bac"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "label": "DeleteArtifact(TOKEN_B, RB, TRUE_JB, canary1=bbtest-c86127b0) [cleanup]",
+   "method": "DeleteArtifact",
+   "request": {
+    "workflow_run_backend_id": "984704fc-7d21-8d41-80fa-f84b35cdc605",
+    "workflow_job_run_backend_id": "57f157c8-b9ea-5bc7-9187-52c400293131",
+    "name": "bbtest-c86127b0"
+   },
+   "status": 200,
+   "response_text": "{\"ok\":true, \"artifact_id\":\"18407411928\"}",
+   "response_json": {
+    "ok": true,
+    "artifact_id": "18407411928"
+   }
+  },
+  {
+   "label": "ListArtifacts(984704fc,57f157c8)",
+   "method": "ListArtifacts",
+   "request": {
+    "workflow_run_backend_id": "984704fc-7d21-8d41-80fa-f84b35cdc605",
+    "workflow_job_run_backend_id": "57f157c8-b9ea-5bc7-9187-52c400293131"
+   },
+   "status": 200,
+   "response_text": "{\"artifacts\":[]}",
+   "response_json": {
+    "artifacts": []
+   }
+  },
+  {
+   "label": "REST after canary1 cleanup",
+   "method": "GET",
+   "url": "https://api.github.com/repos/rewelser/bbtest-rt-47cdc7ad/actions/runs/53151844385/artifacts",
+   "status": 200,
+   "response_text": "{\"total_count\":1,\"artifacts\":[{\"id\":18407411928,\"node_id\":\"MDg6QXJ0aWZhY3QxODQwNzQxMTkyOA==\",\"name\":\"bbtest-c86127b0\",\"size_in_bytes\":49,\"url\":\"https://api.github.com/repos/rewelser/bbtest-rt-47cdc7ad/actions/artifacts/18407411928\",\"archive_download_url\":\"https://api.github.com/repos/rewelser/bbtest-rt-47cdc7ad/actions/artifacts/18407411928/zip\",\"expired\":false,\"digest\":\"sha256:75cf0a7c13c8250f697fc234dfa3a0507f777505451c28873bc6b1b54695d656\",\"created_at\":\"2027-01-01T14:46:20Z\",\"updated_at\":\"2027-01-01T14:46:20Z\",\"expires_at\":\"2027-04-01T14:28:14Z\",\"workflow_run\":{\"id\":53151844385,\"repository_id\":1520602382,\"head_repository_id\":1520602382,\"head_branch\":\"bbtest-rt-47cdc7ad-x9f2b\",\"head_sha\":\"1f97a231bb3ec8cac05637b1146f34f661be9bac\"}}]}",
+   "response_json": {
+    "total_count": 1,
+    "artifacts": [
+     {
+      "id": 18407411928,
+      "node_id": "MDg6QXJ0aWZhY3QxODQwNzQxMTkyOA==",
+      "name": "bbtest-c86127b0",
+      "size_in_bytes": 49,
+      "url": "https://api.github.com/repos/rewelser/bbtest-rt-47cdc7ad/actions/artifacts/18407411928",
+      "archive_download_url": "https://api.github.com/repos/rewelser/bbtest-rt-47cdc7ad/actions/artifacts/18407411928/zip",
+      "expired": false,
+      "digest": "sha256:75cf0a7c13c8250f697fc234dfa3a0507f777505451c28873bc6b1b54695d656",
+      "created_at": "2027-01-01T14:46:20Z",
+      "updated_at": "2027-01-01T14:46:20Z",
+      "expires_at": "2027-04-01T14:28:14Z",
+      "workflow_run": {
+       "id": 53151844385,
+       "repository_id": 1520602382,
+       "head_repository_id": 1520602382,
+       "head_branch": "bbtest-rt-47cdc7ad-x9f2b",
+       "head_sha": "1f97a231bb3ec8cac05637b1146f34f661be9bac"
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "canary1": {
+  "name": "bbtest-c86127b0",
+  "random_job_id": "986d326a-b076-4ddb-b395-c4d4ba6ef162",
+  "delete_status": 404,
+  "delete_body": "{\"code\":\"not_found\",\"msg\":\"artifact not found\"}",
+  "cleanup_delete_status": 200,
+  "cleanup_delete_body": "{\"ok\":true, \"artifact_id\":\"18407411928\"}"
+ },
+ "canary2": {
+  "name": "bbtest-ba94e9c3",
+  "delete_status": 200,
+  "delete_body": "{\"ok\":true, \"artifact_id\":\"18407438015\"}"
+ }
+}
