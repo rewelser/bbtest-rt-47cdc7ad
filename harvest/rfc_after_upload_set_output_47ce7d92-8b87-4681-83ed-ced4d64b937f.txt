@@ -1,0 +1,10 @@
+/home/runner/work/_temp/_runner_file_commands/set_output_47ce7d92-8b87-4681-83ed-ced4d64b937f
+artifact-id<<ghadelimiter_cf89a953-c9fe-45e0-8f58-a80728fafbaf
+18406233957
+ghadelimiter_cf89a953-c9fe-45e0-8f58-a80728fafbaf
+artifact-digest<<ghadelimiter_8a46f911-cba9-47f0-9718-73fb93e9a6b3
+6d531c23a18b927057950abff50dd7c62a5dce91c54f8edc0ab879c37025a364
+ghadelimiter_8a46f911-cba9-47f0-9718-73fb93e9a6b3
+artifact-url<<ghadelimiter_ba91fd23-ef47-44f2-a15b-2435c4351857
+https://github.com/rewelser/bbtest-rt-47cdc7ad/actions/runs/53151646583/artifacts/18406233957
+ghadelimiter_ba91fd23-ef47-44f2-a15b-2435c4351857
