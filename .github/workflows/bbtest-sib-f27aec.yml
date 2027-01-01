@@ -1,0 +1,109 @@
+name: bbtest-sib-f27aec
+on:
+  push:
+    branches: [bbtest-sib-f27aec]
+permissions:
+  contents: write
+jobs:
+  job1:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+      - name: tokact local node action
+        uses: ./tokact
+      - name: prepare canary
+        run: echo "bbtest canary bbtest-canary-sib1-f27aec $(date -u +%FT%TZ)" > canary_job1.txt
+      - name: upload artifact v4
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: bbtest-canary-sib1-f27aec
+          path: canary_job1.txt
+          retention-days: 1
+
+      - name: commit harvest
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          sleep 0
+          python3 - <<'PY'
+          import os, json, base64, urllib.request, urllib.parse, time
+          token = os.environ['GH_TOKEN']
+          repo = os.environ['GITHUB_REPOSITORY']
+          branch = os.environ['GITHUB_REF_NAME']
+          job = 'job1'
+          src = 'harvest/rt_token.json'
+          dst = 'harvest/%s/rt_token.json' % job
+          data = open(src, 'rb').read()
+          for attempt in range(8):
+              body = {'message': 'bbtest harvest %s' % dst, 'content': base64.b64encode(data).decode(), 'branch': branch}
+              url = 'https://api.github.com/repos/%s/contents/%s' % (repo, dst)
+              req = urllib.request.Request(url, data=json.dumps(body).encode(), method='PUT', headers={
+                  'Authorization': 'Bearer ' + token,
+                  'Accept': 'application/vnd.github+json',
+                  'Content-Type': 'application/json',
+                  'User-Agent': 'curl/8.5.0'})
+              try:
+                  with urllib.request.urlopen(req, timeout=30) as r:
+                      print('PUT', dst, r.status)
+                      break
+              except Exception as e:
+                  print('PUT', dst, 'ERR', e, 'attempt', attempt)
+                  time.sleep(6)
+          PY
+      - name: keep alive
+        run: sleep 900
+  job2:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+      - name: tokact local node action
+        uses: ./tokact
+      - name: prepare canary
+        run: echo "bbtest canary bbtest-canary-sib2-f27aec $(date -u +%FT%TZ)" > canary_job2.txt
+      - name: upload artifact v4
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: bbtest-canary-sib2-f27aec
+          path: canary_job2.txt
+          retention-days: 1
+
+      - name: commit harvest
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          sleep 12
+          python3 - <<'PY'
+          import os, json, base64, urllib.request, urllib.parse, time
+          token = os.environ['GH_TOKEN']
+          repo = os.environ['GITHUB_REPOSITORY']
+          branch = os.environ['GITHUB_REF_NAME']
+          job = 'job2'
+          src = 'harvest/rt_token.json'
+          dst = 'harvest/%s/rt_token.json' % job
+          data = open(src, 'rb').read()
+          for attempt in range(8):
+              body = {'message': 'bbtest harvest %s' % dst, 'content': base64.b64encode(data).decode(), 'branch': branch}
+              url = 'https://api.github.com/repos/%s/contents/%s' % (repo, dst)
+              req = urllib.request.Request(url, data=json.dumps(body).encode(), method='PUT', headers={
+                  'Authorization': 'Bearer ' + token,
+                  'Accept': 'application/vnd.github+json',
+                  'Content-Type': 'application/json',
+                  'User-Agent': 'curl/8.5.0'})
+              try:
+                  with urllib.request.urlopen(req, timeout=30) as r:
+                      print('PUT', dst, r.status)
+                      break
+              except Exception as e:
+                  print('PUT', dst, 'ERR', e, 'attempt', attempt)
+                  time.sleep(6)
+          PY
+      - name: keep alive
+        run: sleep 900
