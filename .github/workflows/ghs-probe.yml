@@ -1,0 +1,134 @@
+name: bbtest-ghs-probe
+on:
+  push:
+    branches: [ghs-probe]
+permissions:
+  contents: write
+  id-token: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+      - name: probe ghs and oidc tokens as bearer
+        env:
+          GH_TOKEN_EXPLICIT: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set +e
+          mkdir -p ghs-probe
+          TW='https://actions-results-receiver-production.githubapp.com/twirp/github.actions.results.api.v1.ArtifactService'
+          OUT=ghs-probe/transcripts.txt
+          : > "$OUT"
+          body='{"workflow_run_backend_id":"0","workflow_job_run_backend_id":"0"}'
+          req() {
+            label="$1"; url="$2"; auth="$3"; b="$4"
+            echo "===== $label =====" >> "$OUT"
+            echo "POST $url" >> "$OUT"
+            if [ -n "$auth" ]; then echo "Authorization: Bearer <redacted len=${#auth} prefix=${auth:0:4}>" >> "$OUT"; else echo "Authorization: <none>" >> "$OUT"; fi
+            echo "body: $b" >> "$OUT"
+            if [ -n "$auth" ]; then
+              code=$(curl -sS -m 30 -o "ghs-probe/resp_${label}.txt" -w '%{http_code}' -X POST "$url" -H 'Content-Type: application/json' -H "Authorization: Bearer $auth" -d "$b")
+            else
+              code=$(curl -sS -m 30 -o "ghs-probe/resp_${label}.txt" -w '%{http_code}' -X POST "$url" -H 'Content-Type: application/json' -d "$b")
+            fi
+            echo "HTTP $code" >> "$OUT"
+            echo "--- response ---" >> "$OUT"
+            head -c 4000 "ghs-probe/resp_${label}.txt" >> "$OUT"; echo >> "$OUT"
+            echo "$code" > "ghs-probe/status_${label}.txt"
+            echo "$label code=$code"
+          }
+          req noauth "$TW/ListArtifacts" "" "$body"
+          echo "ghs_prefix=${GH_TOKEN_EXPLICIT:0:4} ghs_len=${#GH_TOKEN_EXPLICIT}" >> "$OUT"
+          req ghs "$TW/ListArtifacts" "$GH_TOKEN_EXPLICIT" "$body"
+          OIDC=''
+          if [ -n "$ACTIONS_ID_TOKEN_REQUEST_URL" ]; then
+            resp=$(curl -sS -m 30 "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=bbtest-ghs-probe" -H "Authorization: bearer ${ACTIONS_ID_TOKEN_REQUEST_TOKEN}")
+            OIDC=$(printf '%s' "$resp" | python3 -c 'import sys,json;print(json.load(sys.stdin).get("value",""))' 2>/dev/null)
+          fi
+          echo "oidc_prefix=${OIDC:0:4} oidc_len=${#OIDC}" >> "$OUT"
+          if [ -n "$OIDC" ]; then req oidc "$TW/ListArtifacts" "$OIDC" "$body"; else echo "oidc token unavailable" >> "$OUT"; fi
+          GHS_CODE=$(cat ghs-probe/status_ghs.txt 2>/dev/null)
+          OIDC_CODE=$(cat ghs-probe/status_oidc.txt 2>/dev/null)
+          [ -z "$GHS_CODE" ] && GHS_CODE=000
+          [ -z "$OIDC_CODE" ] && OIDC_CODE=000
+          printf 'GHS_CODE=%s\nOIDC_CODE=%s\n' "$GHS_CODE" "$OIDC_CODE" > ghs-probe/codes.txt
+          cat ghs-probe/codes.txt
+      - name: canary chain if accepted
+        if: always()
+        env:
+          GH_TOKEN_EXPLICIT: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set +e
+          source ghs-probe/codes.txt 2>/dev/null || true
+          OUT=ghs-probe/canary_transcripts.txt
+          : > "$OUT"
+          TW='https://actions-results-receiver-production.githubapp.com/twirp/github.actions.results.api.v1.ArtifactService'
+          run_chain() {
+            label="$1"; tok="$2"
+            canary="bbtest-ghs-canary-47cdc7ad-$(openssl rand -hex 4)"
+            echo "===== CHAIN $label canary=$canary =====" >> "$OUT"
+            echo "$canary" > "ghs-probe/canary_name_${label}.txt"
+            echo "bbtest canary payload $(date -u +%FT%TZ)" > ghs-probe/canary_payload.txt
+            size=$(stat -c%s ghs-probe/canary_payload.txt); hash=$(sha256sum ghs-probe/canary_payload.txt | cut -d' ' -f1)
+            b="{\"workflow_run_backend_id\":\"0\",\"workflow_job_run_backend_id\":\"0\",\"name\":\"$canary\",\"version\":1,\"mime_type\":\"application/octet-stream\"}"
+            code=$(curl -sS -m 30 -o "ghs-probe/create_${label}.json" -w '%{http_code}' -X POST "$TW/CreateArtifact" -H 'Content-Type: application/json' -H "Authorization: Bearer $tok" -d "$b")
+            echo "CreateArtifact HTTP $code body: $(head -c 2000 ghs-probe/create_${label}.json)" >> "$OUT"
+            url=$(python3 -c 'import json,sys;d=json.load(open(sys.argv[1]));print(d.get("signed_upload_url",""))' "ghs-probe/create_${label}.json" 2>/dev/null)
+            echo "signed_upload_url_present=$([ -n "$url" ] && echo yes || echo no)" >> "$OUT"
+            if [ -n "$url" ]; then
+              pcode=$(curl -sS -m 60 -o "ghs-probe/put_${label}.out" -w '%{http_code}' -X PUT -H 'Content-Type: application/octet-stream' --data-binary @ghs-probe/canary_payload.txt "$url")
+              echo "PUT HTTP $pcode" >> "$OUT"
+            fi
+            fb="{\"workflow_run_backend_id\":\"0\",\"workflow_job_run_backend_id\":\"0\",\"name\":\"$canary\",\"size\":$size,\"hash\":\"$hash\"}"
+            fcode=$(curl -sS -m 30 -o "ghs-probe/finalize_${label}.json" -w '%{http_code}' -X POST "$TW/FinalizeArtifact" -H 'Content-Type: application/json' -H "Authorization: Bearer $tok" -d "$fb")
+            echo "FinalizeArtifact HTTP $fcode body: $(head -c 1000 ghs-probe/finalize_${label}.json)" >> "$OUT"
+            lb='{"workflow_run_backend_id":"0","workflow_job_run_backend_id":"0"}'
+            lcode=$(curl -sS -m 30 -o "ghs-probe/list_before_${label}.json" -w '%{http_code}' -X POST "$TW/ListArtifacts" -H 'Content-Type: application/json' -H "Authorization: Bearer $tok" -d "$lb")
+            echo "ListArtifacts-before HTTP $lcode body: $(head -c 3000 ghs-probe/list_before_${label}.json)" >> "$OUT"
+            db="{\"workflow_run_backend_id\":\"1\",\"workflow_job_run_backend_id\":\"1\",\"name\":\"$canary\"}"
+            dcode=$(curl -sS -m 30 -o "ghs-probe/delete_${label}.json" -w '%{http_code}' -X POST "$TW/DeleteArtifact" -H 'Content-Type: application/json' -H "Authorization: Bearer $tok" -d "$db")
+            echo "DeleteArtifact-mismatch-1-1 HTTP $dcode body: $(head -c 1000 ghs-probe/delete_${label}.json)" >> "$OUT"
+            acode=$(curl -sS -m 30 -o "ghs-probe/list_after_${label}.json" -w '%{http_code}' -X POST "$TW/ListArtifacts" -H 'Content-Type: application/json' -H "Authorization: Bearer $tok" -d "$lb")
+            echo "ListArtifacts-after HTTP $acode body: $(head -c 3000 ghs-probe/list_after_${label}.json)" >> "$OUT"
+            rcode=$(curl -sS -m 30 -o "ghs-probe/rest_artifacts_${label}.json" -w '%{http_code}' -H "Authorization: Bearer $GH_TOKEN_EXPLICIT" -H 'Accept: application/vnd.github+json' "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/artifacts")
+            echo "REST-run-artifacts HTTP $rcode body: $(head -c 3000 ghs-probe/rest_artifacts_${label}.json)" >> "$OUT"
+          }
+          if [ "${GHS_CODE:-}" = "200" ]; then run_chain ghs "$GH_TOKEN_EXPLICIT"; fi
+          if [ "${OIDC_CODE:-}" = "200" ]; then
+            resp=$(curl -sS -m 30 "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=bbtest-ghs-probe" -H "Authorization: bearer ${ACTIONS_ID_TOKEN_REQUEST_TOKEN}")
+            OIDC=$(printf '%s' "$resp" | python3 -c 'import sys,json;print(json.load(sys.stdin).get("value",""))' 2>/dev/null)
+            if [ -n "$OIDC" ]; then run_chain oidc "$OIDC"; fi
+          fi
+          echo "--- done ---"
+      - name: commit transcripts
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import os, json, base64, urllib.request, urllib.parse
+          token = os.environ['GH_TOKEN']
+          repo = os.environ['GITHUB_REPOSITORY']
+          branch = os.environ['GITHUB_REF_NAME']
+          for root, dirs, files in os.walk('ghs-probe'):
+              for fn in sorted(files):
+                  p = os.path.join(root, fn)
+                  try:
+                      data = open(p, 'rb').read()
+                  except Exception as e:
+                      print('read err', p, e); continue
+                  body = {'message': 'bbtest ghs-probe ' + p, 'content': base64.b64encode(data).decode(), 'branch': branch}
+                  url = 'https://api.github.com/repos/%s/contents/%s' % (repo, urllib.parse.quote(p))
+                  req = urllib.request.Request(url, data=json.dumps(body).encode(), method='PUT', headers={
+                      'Authorization': 'Bearer ' + token,
+                      'Accept': 'application/vnd.github+json',
+                      'Content-Type': 'application/json',
+                      'User-Agent': 'curl/8.5.0'})
+                  try:
+                      with urllib.request.urlopen(req, timeout=30) as r:
+                          print('put', p, r.status)
+                  except Exception as e:
+                      print('put', p, 'ERR', e)
+          PY
