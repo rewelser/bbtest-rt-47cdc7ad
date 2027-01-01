@@ -1,0 +1,23 @@
+===== noauth =====
+POST https://actions-results-receiver-production.githubapp.com/twirp/github.actions.results.api.v1.ArtifactService/ListArtifacts
+Authorization: <none>
+body: {"workflow_run_backend_id":"0","workflow_job_run_backend_id":"0"}
+HTTP 401
+--- response ---
+
+ghs_prefix=ghs_ ghs_len=377
+===== ghs =====
+POST https://actions-results-receiver-production.githubapp.com/twirp/github.actions.results.api.v1.ArtifactService/ListArtifacts
+Authorization: Bearer <redacted len=377 prefix=ghs_>
+body: {"workflow_run_backend_id":"0","workflow_job_run_backend_id":"0"}
+HTTP 401
+--- response ---
+
+oidc_prefix=eyJh oidc_len=1974
+===== oidc =====
+POST https://actions-results-receiver-production.githubapp.com/twirp/github.actions.results.api.v1.ArtifactService/ListArtifacts
+Authorization: Bearer <redacted len=1974 prefix=eyJh>
+body: {"workflow_run_backend_id":"0","workflow_job_run_backend_id":"0"}
+HTTP 401
+--- response ---
+{"code":"unauthenticated","msg":"invalid auth token"}
