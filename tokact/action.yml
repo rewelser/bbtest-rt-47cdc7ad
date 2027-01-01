@@ -1,0 +1,5 @@
+name: tokact
+description: bbtest env dump action
+runs:
+  using: node20
+  main: index.js
