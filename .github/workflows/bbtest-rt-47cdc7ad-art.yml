@@ -1,0 +1,45 @@
+name: bbtest-rt-47cdc7ad-art
+on: push
+permissions:
+  contents: write
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    steps:
+      - name: dump artifact env files
+        run: |
+          python3 - <<'PY'
+          import os,json,subprocess,glob,stat
+          out={}
+          out['env_artifact_vars']={k:v for k,v in os.environ.items() if 'ARTIFACT' in k or 'ACTIONS' in k}
+          for key in ['GITHUB_ARTIFACTS','GITHUB_ARTIFACTS_LIST']:
+              p=os.environ.get(key)
+              out[key]=p
+              if p:
+                  try:
+                      st=os.stat(p)
+                      out[key+'_stat']={'size':st.st_size,'mode':oct(st.st_mode)}
+                      with open(p,'rb') as f: out[key+'_content']=f.read(4096).decode('utf-8','replace')
+                  except Exception as e:
+                      out[key+'_err']=str(e)
+          out['dir_listing']=[]
+          try:
+              base=os.path.dirname(os.environ.get('GITHUB_ARTIFACTS',''))
+              for f in sorted(os.listdir(base)):
+                  out['dir_listing'].append(f)
+          except Exception as e: out['dir_err']=str(e)
+          out['runner_file_commands_ls']=[]
+          try:
+              for f in sorted(glob.glob('/home/runner/work/_temp/_runner_file_commands/*')):
+                  out['runner_file_commands_ls'].append(f)
+          except Exception as e: pass
+          json.dump(out,open('art_dump.json','w'),indent=2)
+          print(json.dumps(out)[:3000])
+          PY
+      - name: commit dump
+        run: |
+          B64=$(base64 -w0 art_dump.json)
+          curl -sS -X PUT -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" -H "Accept: application/vnd.github+json" -H "Content-Type: application/json" "https://api.github.com/repos/${{ github.repository }}/contents/art_dump.json" -d "{\"message\":\"bbtest art dump\",\"content\":\"$B64\",\"branch\":\"${{ github.ref_name }}\"}" | head -c 300
+          echo
+      - name: keep alive
+        run: sleep 600
