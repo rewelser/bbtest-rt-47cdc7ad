@@ -1,0 +1,1 @@
+ls: cannot access '/home/runner/_diag': No such file or directory
