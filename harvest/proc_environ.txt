@@ -1,0 +1,363 @@
+=== /proc/1 environ ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 5: /proc/1/environ: Permission denied
+=== PID 1 CMD: /sbin/init  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/1/environ: Permission denied
+=== PID 10 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/10/environ: Permission denied
+=== PID 1014 CMD: /usr/lib/systemd/systemd-logind  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/1014/environ: Permission denied
+=== PID 1018 CMD: /usr/libexec/udisks2/udisksd  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/1018/environ: Permission denied
+=== PID 1019 CMD: /usr/bin/python3 -u /usr/sbin/waagent -daemon  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/1019/environ: Permission denied
+=== PID 1046 CMD: sshd: /usr/sbin/sshd -D [listener] 0 of 10-100 startups  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/1046/environ: Permission denied
+=== PID 1066 CMD: /usr/sbin/cron -f -P  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/1066/environ: Permission denied
+=== PID 109 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/109/environ: Permission denied
+=== PID 11 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/11/environ: Permission denied
+=== PID 110 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/110/environ: Permission denied
+=== PID 1101 CMD: /usr/sbin/rsyslogd -n -iNONE  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/1101/environ: Permission denied
+=== PID 111 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/111/environ: Permission denied
+=== PID 1116 CMD: /usr/sbin/agetty --noreset --noclear --issue-file=/etc/issue:/etc/issue.d:/run/issue.d:/usr/lib/issue.d --keep-baud 115200,57600,38400,9600 - vt220  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/1116/environ: Permission denied
+=== PID 1122 CMD: /usr/bin/containerd  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/1122/environ: Permission denied
+=== PID 1126 CMD: /usr/sbin/agetty --noreset --noclear --issue-file=/etc/issue:/etc/issue.d:/run/issue.d:/usr/lib/issue.d - linux  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/1126/environ: Permission denied
+=== PID 1145 CMD: /usr/sbin/chronyd -n -F 1  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/1145/environ: Permission denied
+=== PID 1180 CMD: /usr/sbin/chronyd -n -F 1  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/1180/environ: Permission denied
+=== PID 12 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/12/environ: Permission denied
+=== PID 1203 CMD: /usr/sbin/ModemManager  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/1203/environ: Permission denied
+=== PID 1210 CMD: /usr/lib/systemd/systemd --user  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/1210/environ: Permission denied
+=== PID 1219 CMD: (sd-pam)  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/1219/environ: Permission denied
+=== PID 1272 CMD: /usr/bin/python3 -u bin/WALinuxAgent-2.16.0.2-py3.12.egg -run-exthandlers  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/1272/environ: Permission denied
+=== PID 13 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/13/environ: Permission denied
+=== PID 1304 CMD: php-fpm: pool www                                                              ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/1304/environ: Permission denied
+=== PID 1305 CMD: php-fpm: pool www                                                              ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/1305/environ: Permission denied
+=== PID 1311 CMD: /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/1311/environ: Permission denied
+=== PID 14 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/14/environ: Permission denied
+=== PID 15 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/15/environ: Permission denied
+=== PID 151 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/151/environ: Permission denied
+=== PID 16 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/16/environ: Permission denied
+=== PID 164 CMD: /usr/lib/systemd/systemd-journald  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/164/environ: Permission denied
+=== PID 17 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/17/environ: Permission denied
+=== PID 177 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/177/environ: Permission denied
+=== PID 178 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/178/environ: Permission denied
+=== PID 18 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/18/environ: Permission denied
+=== PID 188 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/188/environ: Permission denied
+=== PID 19 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/19/environ: Permission denied
+=== PID 1901 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/1901/environ: Permission denied
+=== PID 1903 CMD: /opt/hca/hosted-compute-agent  ===
+=== PID 1919 CMD: sudo -n PROVJOBD_E2E=1 /tmp/provjobd210353935  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/1919/environ: Permission denied
+=== PID 1925 CMD: /tmp/provjobd210353935  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/1925/environ: Permission denied
+=== PID 1986 CMD: /home/runner/actions-runner/cached/2.338.2/bin/Runner.Listener run  ===
+ACTIONS_RUNNER_ACTION_ARCHIVE_CACHE=/opt/actionarchivecache
+POWERSHELL_DISTRIBUTION_CHANNEL=GitHub-Actions-Linux
+ACTIONS_RUNNER_RETURN_JOB_RESULT_FOR_HOSTED=1
+=== PID 2 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/2/environ: Permission denied
+=== PID 20 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/20/environ: Permission denied
+=== PID 2003 CMD: (udev-worker)  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/2003/environ: Permission denied
+=== PID 2004 CMD: (udev-worker)  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/2004/environ: Permission denied
+=== PID 2008 CMD: /home/runner/actions-runner/cached/2.338.2/bin/Runner.Worker spawnclient 142 145  ===
+ACTIONS_RUNNER_RETURN_JOB_RESULT_FOR_HOSTED=1
+ACTIONS_RUNNER_ACTION_ARCHIVE_CACHE=/opt/actionarchivecache
+POWERSHELL_DISTRIBUTION_CHANNEL=GitHub-Actions-Linux
+GITHUB_ACTIONS=true
+=== PID 207 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/207/environ: Permission denied
+=== PID 21 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/21/environ: Permission denied
+=== PID 214 CMD: /usr/sbin/multipathd -d -s  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/214/environ: Permission denied
+=== PID 2145 CMD: /bin/bash /tmp/mon.sh /home/runner/work/bbtest-rt-47cdc7ad/bbtest-rt-47cdc7ad/harvest/mon_env.txt  ===
+RUNNER_NAME=GitHub Actions 1000000148
+ACTIONS_RUNNER_ACTION_ARCHIVE_CACHE=/opt/actionarchivecache
+ACTIONS_RUNNER_RETURN_JOB_RESULT_FOR_HOSTED=1
+GITHUB_ARTIFACTS_LIST=/home/runner/work/_temp/_runner_file_commands/artifacts_list_9427bbe3-8651-489e-862e-cbc65d9982f0
+GITHUB_ACTIONS=true
+POWERSHELL_DISTRIBUTION_CHANNEL=GitHub-Actions-Linux
+ACTIONS_ORCHESTRATION_ID=d5a15f86-c434-850b-8b5d-428b76786ed6.harvest.__default
+GITHUB_ARTIFACTS=/home/runner/work/_temp/_runner_file_commands/artifacts_9427bbe3-8651-489e-862e-cbc65d9982f0
+=== PID 2164 CMD: /usr/bin/bash -e /home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh  ===
+ACTIONS_RUNNER_ACTION_ARCHIVE_CACHE=/opt/actionarchivecache
+GITHUB_ACTIONS=true
+POWERSHELL_DISTRIBUTION_CHANNEL=GitHub-Actions-Linux
+ACTIONS_RUNNER_RETURN_JOB_RESULT_FOR_HOSTED=1
+GITHUB_ARTIFACTS=/home/runner/work/_temp/_runner_file_commands/artifacts_4d0bf299-fb85-4ddc-8270-3078dc929f81
+GITHUB_ARTIFACTS_LIST=/home/runner/work/_temp/_runner_file_commands/artifacts_list_4d0bf299-fb85-4ddc-8270-3078dc929f81
+RUNNER_NAME=GitHub Actions 1000000148
+ACTIONS_ORCHESTRATION_ID=d5a15f86-c434-850b-8b5d-428b76786ed6.harvest.__default
+=== PID 218 CMD: /usr/lib/systemd/systemd-resolved  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/218/environ: Permission denied
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 8: /proc/2189/cmdline: No such file or directory
+=== PID 2189 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/2189/environ: No such file or directory
+=== PID 22 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/22/environ: Permission denied
+=== PID 23 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/23/environ: Permission denied
+=== PID 234 CMD: /usr/lib/systemd/systemd-udevd  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/234/environ: Permission denied
+=== PID 235 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/235/environ: Permission denied
+=== PID 24 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/24/environ: Permission denied
+=== PID 25 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/25/environ: Permission denied
+=== PID 26 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/26/environ: Permission denied
+=== PID 27 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/27/environ: Permission denied
+=== PID 28 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/28/environ: Permission denied
+=== PID 29 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/29/environ: Permission denied
+=== PID 292 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/292/environ: Permission denied
+=== PID 295 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/295/environ: Permission denied
+=== PID 3 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/3/environ: Permission denied
+=== PID 30 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/30/environ: Permission denied
+=== PID 31 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/31/environ: Permission denied
+=== PID 314 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/314/environ: Permission denied
+=== PID 315 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/315/environ: Permission denied
+=== PID 316 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/316/environ: Permission denied
+=== PID 317 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/317/environ: Permission denied
+=== PID 318 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/318/environ: Permission denied
+=== PID 32 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/32/environ: Permission denied
+=== PID 329 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/329/environ: Permission denied
+=== PID 33 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/33/environ: Permission denied
+=== PID 330 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/330/environ: Permission denied
+=== PID 331 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/331/environ: Permission denied
+=== PID 332 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/332/environ: Permission denied
+=== PID 333 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/333/environ: Permission denied
+=== PID 336 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/336/environ: Permission denied
+=== PID 337 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/337/environ: Permission denied
+=== PID 338 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/338/environ: Permission denied
+=== PID 339 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/339/environ: Permission denied
+=== PID 34 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/34/environ: Permission denied
+=== PID 340 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/340/environ: Permission denied
+=== PID 35 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/35/environ: Permission denied
+=== PID 354 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/354/environ: Permission denied
+=== PID 355 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/355/environ: Permission denied
+=== PID 36 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/36/environ: Permission denied
+=== PID 360 CMD: /usr/lib/linux-tools/7.0.0-1024-azure/hv_kvp_daemon -n  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/360/environ: Permission denied
+=== PID 367 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/367/environ: Permission denied
+=== PID 37 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/37/environ: Permission denied
+=== PID 38 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/38/environ: Permission denied
+=== PID 39 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/39/environ: Permission denied
+=== PID 4 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/4/environ: Permission denied
+=== PID 40 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/40/environ: Permission denied
+=== PID 41 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/41/environ: Permission denied
+=== PID 42 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/42/environ: Permission denied
+=== PID 429 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/429/environ: Permission denied
+=== PID 43 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/43/environ: Permission denied
+=== PID 44 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/44/environ: Permission denied
+=== PID 45 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/45/environ: Permission denied
+=== PID 459 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/459/environ: Permission denied
+=== PID 46 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/46/environ: Permission denied
+=== PID 47 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/47/environ: Permission denied
+=== PID 48 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/48/environ: Permission denied
+=== PID 49 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/49/environ: Permission denied
+=== PID 5 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/5/environ: Permission denied
+=== PID 50 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/50/environ: Permission denied
+=== PID 51 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/51/environ: Permission denied
+=== PID 52 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/52/environ: Permission denied
+=== PID 53 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/53/environ: Permission denied
+=== PID 54 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/54/environ: Permission denied
+=== PID 55 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/55/environ: Permission denied
+=== PID 56 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/56/environ: Permission denied
+=== PID 57 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/57/environ: Permission denied
+=== PID 58 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/58/environ: Permission denied
+=== PID 59 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/59/environ: Permission denied
+=== PID 6 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/6/environ: Permission denied
+=== PID 60 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/60/environ: Permission denied
+=== PID 61 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/61/environ: Permission denied
+=== PID 62 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/62/environ: Permission denied
+=== PID 625 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/625/environ: Permission denied
+=== PID 63 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/63/environ: Permission denied
+=== PID 64 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/64/environ: Permission denied
+=== PID 65 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/65/environ: Permission denied
+=== PID 66 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/66/environ: Permission denied
+=== PID 67 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/67/environ: Permission denied
+=== PID 68 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/68/environ: Permission denied
+=== PID 69 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/69/environ: Permission denied
+=== PID 7 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/7/environ: Permission denied
+=== PID 70 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/70/environ: Permission denied
+=== PID 71 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/71/environ: Permission denied
+=== PID 72 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/72/environ: Permission denied
+=== PID 724 CMD: /usr/lib/systemd/systemd-networkd  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/724/environ: Permission denied
+=== PID 73 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/73/environ: Permission denied
+=== PID 74 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/74/environ: Permission denied
+=== PID 75 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/75/environ: Permission denied
+=== PID 76 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/76/environ: Permission denied
+=== PID 77 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/77/environ: Permission denied
+=== PID 78 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/78/environ: Permission denied
+=== PID 788 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/788/environ: Permission denied
+=== PID 79 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/79/environ: Permission denied
+=== PID 8 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/8/environ: Permission denied
+=== PID 80 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/80/environ: Permission denied
+=== PID 81 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/81/environ: Permission denied
+=== PID 82 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/82/environ: Permission denied
+=== PID 829 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/829/environ: Permission denied
+=== PID 83 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/83/environ: Permission denied
+=== PID 84 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/84/environ: Permission denied
+=== PID 85 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/85/environ: Permission denied
+=== PID 86 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/86/environ: Permission denied
+=== PID 87 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/87/environ: Permission denied
+=== PID 88 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/88/environ: Permission denied
+=== PID 89 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/89/environ: Permission denied
+=== PID 9 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/9/environ: Permission denied
+=== PID 90 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/90/environ: Permission denied
+=== PID 900 CMD: /bin/sh /usr/lib/systemd/scripts/chronyd-starter.sh -n -F 1  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/900/environ: Permission denied
+=== PID 902 CMD: @dbus-daemon --system --address=systemd: --nofork --nopidfile --systemd-activation --syslog-only  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/902/environ: Permission denied
+=== PID 91 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/91/environ: Permission denied
+=== PID 92 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/92/environ: Permission denied
+=== PID 920 CMD: /usr/bin/python3 /usr/bin/networkd-dispatcher --run-startup-triggers  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/920/environ: Permission denied
+=== PID 93 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/93/environ: Permission denied
+=== PID 935 CMD: php-fpm: master process (/etc/php/8.5/fpm/php-fpm.conf)                        ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/935/environ: Permission denied
+=== PID 94 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/94/environ: Permission denied
+=== PID 95 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/95/environ: Permission denied
+=== PID 952 CMD: /usr/lib/polkit-1/polkitd --no-debug --log-level=notice  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/952/environ: Permission denied
+=== PID 96 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/96/environ: Permission denied
+=== PID 98 CMD:  ===
+/home/runner/work/_temp/702b53a4-7902-4d7c-b20b-80abbf624489.sh: line 10: /proc/98/environ: Permission denied
