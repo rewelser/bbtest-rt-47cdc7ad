@@ -1,0 +1,114 @@
+{
+ "intent": 225093,
+ "time_utc": "2027-01-01T15:08:59Z",
+ "run_id": "53156166887",
+ "R": "6512f505-1cdc-8563-9885-4d9c37d40eae",
+ "JOB1": "d7eac6be-386c-580d-b0e7-f03156967c19",
+ "JOB2": "bb7f62df-387a-5a23-8706-893b0f4999a2",
+ "canary1": "bbtest-canary-sib1-f27aec",
+ "canary2": "bbtest-canary-sib2-f27aec",
+ "steps": [
+  {
+   "label": "E1_delete_tok1_job2key_canary2",
+   "token": "TOKEN_JOB1",
+   "method": "DeleteArtifact",
+   "url": "https://actions-results-receiver-production.githubapp.com/twirp/github.actions.results.api.v1.ArtifactService/DeleteArtifact",
+   "request_body": {
+    "workflow_run_backend_id": "6512f505-1cdc-8563-9885-4d9c37d40eae",
+    "workflow_job_run_backend_id": "bb7f62df-387a-5a23-8706-893b0f4999a2",
+    "name": "bbtest-canary-sib2-f27aec"
+   },
+   "status": 200,
+   "response_text": "{\"ok\":true, \"artifact_id\":\"18408960258\"}",
+   "ts": "2027-01-01T15:09:00Z",
+   "response_json": {
+    "ok": true,
+    "artifact_id": "18408960258"
+   }
+  },
+  {
+   "label": "E2_list_tok2_job2_after_crossjob_delete",
+   "token": "TOKEN_JOB2",
+   "method": "ListArtifacts",
+   "url": "https://actions-results-receiver-production.githubapp.com/twirp/github.actions.results.api.v1.ArtifactService/ListArtifacts",
+   "request_body": {
+    "workflow_run_backend_id": "6512f505-1cdc-8563-9885-4d9c37d40eae",
+    "workflow_job_run_backend_id": "bb7f62df-387a-5a23-8706-893b0f4999a2"
+   },
+   "status": 200,
+   "response_text": "{\"artifacts\":[{\"workflow_run_backend_id\":\"6512f505-1cdc-8563-9885-4d9c37d40eae\", \"workflow_job_run_backend_id\":\"d7eac6be-386c-580d-b0e7-f03156967c19\", \"database_id\":\"18407862753\", \"name\":\"bbtest-canary-sib1-f27aec\", \"size\":\"199\", \"created_at\":\"2027-01-01T15:06:06Z\", \"digest\":\"sha256:b9df0ee3af9c04b860ff9fa3d8f7f5c3e9e7af9e91dec0db09b77720001f1465\"}]}",
+   "ts": "2027-01-01T15:09:00Z",
+   "response_json": {
+    "artifacts": [
+     {
+      "workflow_run_backend_id": "6512f505-1cdc-8563-9885-4d9c37d40eae",
+      "workflow_job_run_backend_id": "d7eac6be-386c-580d-b0e7-f03156967c19",
+      "database_id": "18407862753",
+      "name": "bbtest-canary-sib1-f27aec",
+      "size": "199",
+      "created_at": "2027-01-01T15:06:06Z",
+      "digest": "sha256:b9df0ee3af9c04b860ff9fa3d8f7f5c3e9e7af9e91dec0db09b77720001f1465"
+     }
+    ]
+   }
+  },
+  {
+   "label": "E3_rest_after_crossjob_delete",
+   "method": "REST_GET",
+   "url": "https://api.github.com/repos/rewelser/bbtest-rt-47cdc7ad/actions/runs/53156166887/artifacts",
+   "status": 200,
+   "total_count": 1,
+   "artifacts": [
+    [
+     18407862753,
+     "bbtest-canary-sib1-f27aec",
+     199
+    ]
+   ],
+   "ts": "2027-01-01T15:09:00Z"
+  },
+  {
+   "label": "F1_delete_tok1_job1key_canary1_control",
+   "token": "TOKEN_JOB1",
+   "method": "DeleteArtifact",
+   "url": "https://actions-results-receiver-production.githubapp.com/twirp/github.actions.results.api.v1.ArtifactService/DeleteArtifact",
+   "request_body": {
+    "workflow_run_backend_id": "6512f505-1cdc-8563-9885-4d9c37d40eae",
+    "workflow_job_run_backend_id": "d7eac6be-386c-580d-b0e7-f03156967c19",
+    "name": "bbtest-canary-sib1-f27aec"
+   },
+   "status": 200,
+   "response_text": "{\"ok\":true, \"artifact_id\":\"18407862753\"}",
+   "ts": "2027-01-01T15:09:01Z",
+   "response_json": {
+    "ok": true,
+    "artifact_id": "18407862753"
+   }
+  },
+  {
+   "label": "F2_list_tok1_job1_after_control",
+   "token": "TOKEN_JOB1",
+   "method": "ListArtifacts",
+   "url": "https://actions-results-receiver-production.githubapp.com/twirp/github.actions.results.api.v1.ArtifactService/ListArtifacts",
+   "request_body": {
+    "workflow_run_backend_id": "6512f505-1cdc-8563-9885-4d9c37d40eae",
+    "workflow_job_run_backend_id": "d7eac6be-386c-580d-b0e7-f03156967c19"
+   },
+   "status": 200,
+   "response_text": "{\"artifacts\":[]}",
+   "ts": "2027-01-01T15:09:01Z",
+   "response_json": {
+    "artifacts": []
+   }
+  },
+  {
+   "label": "F3_rest_after_control",
+   "method": "REST_GET",
+   "url": "https://api.github.com/repos/rewelser/bbtest-rt-47cdc7ad/actions/runs/53156166887/artifacts",
+   "status": 200,
+   "total_count": 0,
+   "artifacts": [],
+   "ts": "2027-01-01T15:09:01Z"
+  }
+ ]
+}
