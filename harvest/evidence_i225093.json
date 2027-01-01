@@ -1,13 +1,192 @@
 {
  "intent": 225093,
- "time_utc": "2027-01-01T15:08:59Z",
+ "time_utc": "2027-01-01T15:09Z",
+ "repo": "rewelser/bbtest-rt-47cdc7ad",
  "run_id": "53156166887",
- "R": "6512f505-1cdc-8563-9885-4d9c37d40eae",
- "JOB1": "d7eac6be-386c-580d-b0e7-f03156967c19",
- "JOB2": "bb7f62df-387a-5a23-8706-893b0f4999a2",
+ "branch": "bbtest-sib-f27aec",
+ "workflow": "bbtest-sib-f27aec",
+ "tokens": {
+  "job1": {
+   "scp": "Actions.Results:6512f505-1cdc-8563-9885-4d9c37d40eae:d7eac6be-386c-580d-b0e7-f03156967c19 Actions.Runner:6512f505-1cdc-8563-9885-4d9c37d40eae:d7eac6be-386c-580d-b0e7-f03156967c19 Actions.UploadArtifacts:6512f505-1cdc-8563-9885-4d9c37d40eae:d7eac6be-386c-580d-b0e7-f03156967c19 Actions.GenericRead:00000000-0000-0000-0000-000000000000",
+   "iat": 1798815963,
+   "exp": 1798818063,
+   "backend": {
+    "raw": "Actions.Results:6512f505-1cdc-8563-9885-4d9c37d40eae:d7eac6be-386c-580d-b0e7-f03156967c19",
+    "workflow_run_backend_id": "6512f505-1cdc-8563-9885-4d9c37d40eae",
+    "workflow_job_run_backend_id": "d7eac6be-386c-580d-b0e7-f03156967c19"
+   },
+   "when": "2027-01-01T15:06:05.557Z"
+  },
+  "job2": {
+   "scp": "Actions.Results:6512f505-1cdc-8563-9885-4d9c37d40eae:bb7f62df-387a-5a23-8706-893b0f4999a2 Actions.Runner:6512f505-1cdc-8563-9885-4d9c37d40eae:bb7f62df-387a-5a23-8706-893b0f4999a2 Actions.UploadArtifacts:6512f505-1cdc-8563-9885-4d9c37d40eae:bb7f62df-387a-5a23-8706-893b0f4999a2 Actions.GenericRead:00000000-0000-0000-0000-000000000000",
+   "iat": 1798815963,
+   "exp": 1798818063,
+   "backend": {
+    "raw": "Actions.Results:6512f505-1cdc-8563-9885-4d9c37d40eae:bb7f62df-387a-5a23-8706-893b0f4999a2",
+    "workflow_run_backend_id": "6512f505-1cdc-8563-9885-4d9c37d40eae",
+    "workflow_job_run_backend_id": "bb7f62df-387a-5a23-8706-893b0f4999a2"
+   },
+   "when": "2027-01-01T15:06:06.195Z"
+  }
+ },
  "canary1": "bbtest-canary-sib1-f27aec",
  "canary2": "bbtest-canary-sib2-f27aec",
  "steps": [
+  {
+   "label": "A0_rest_before",
+   "method": "REST_GET",
+   "url": "https://api.github.com/repos/rewelser/bbtest-rt-47cdc7ad/actions/runs/53156166887/artifacts",
+   "status": 200,
+   "total_count": 2,
+   "artifacts": [
+    [
+     18408960258,
+     "bbtest-canary-sib2-f27aec",
+     199
+    ],
+    [
+     18407862753,
+     "bbtest-canary-sib1-f27aec",
+     199
+    ]
+   ],
+   "ts": "2027-01-01T15:08:39Z"
+  },
+  {
+   "label": "A1_list_tok2_job2_baseline",
+   "token": "TOKEN_JOB2",
+   "method": "ListArtifacts",
+   "url": "https://actions-results-receiver-production.githubapp.com/twirp/github.actions.results.api.v1.ArtifactService/ListArtifacts",
+   "request_body": {
+    "workflow_run_backend_id": "6512f505-1cdc-8563-9885-4d9c37d40eae",
+    "workflow_job_run_backend_id": "bb7f62df-387a-5a23-8706-893b0f4999a2"
+   },
+   "status": 200,
+   "response_text": "{\"artifacts\":[{\"workflow_run_backend_id\":\"6512f505-1cdc-8563-9885-4d9c37d40eae\", \"workflow_job_run_backend_id\":\"d7eac6be-386c-580d-b0e7-f03156967c19\", \"database_id\":\"18407862753\", \"name\":\"bbtest-canary-sib1-f27aec\", \"size\":\"199\", \"created_at\":\"2027-01-01T15:06:06Z\", \"digest\":\"sha256:b9df0ee3af9c04b860ff9fa3d8f7f5c3e9e7af9e91dec0db09b77720001f1465\"}, {\"workflow_run_backend_id\":\"6512f505-1cdc-8563-9885-4d9c37d40eae\", \"workflow_job_run_backend_id\":\"bb7f62df-387a-5a23-8706-893b0f4999a2\", \"database_id\":\"18408960258\", \"name\":\"bbtest-canary-sib2-f27aec\", \"size\":\"199\", \"created_at\":\"2027-01-01T15:06:07Z\", \"digest\":\"sha256:36b8d3cc522303b69cbba274adf6bae7c9be56207e9d9c53daf056099a3afaf3\"}]}",
+   "ts": "2027-01-01T15:08:39Z",
+   "response_json": {
+    "artifacts": [
+     {
+      "workflow_run_backend_id": "6512f505-1cdc-8563-9885-4d9c37d40eae",
+      "workflow_job_run_backend_id": "d7eac6be-386c-580d-b0e7-f03156967c19",
+      "database_id": "18407862753",
+      "name": "bbtest-canary-sib1-f27aec",
+      "size": "199",
+      "created_at": "2027-01-01T15:06:06Z",
+      "digest": "sha256:b9df0ee3af9c04b860ff9fa3d8f7f5c3e9e7af9e91dec0db09b77720001f1465"
+     },
+     {
+      "workflow_run_backend_id": "6512f505-1cdc-8563-9885-4d9c37d40eae",
+      "workflow_job_run_backend_id": "bb7f62df-387a-5a23-8706-893b0f4999a2",
+      "database_id": "18408960258",
+      "name": "bbtest-canary-sib2-f27aec",
+      "size": "199",
+      "created_at": "2027-01-01T15:06:07Z",
+      "digest": "sha256:36b8d3cc522303b69cbba274adf6bae7c9be56207e9d9c53daf056099a3afaf3"
+     }
+    ]
+   }
+  },
+  {
+   "label": "A2_list_tok1_job1_baseline",
+   "token": "TOKEN_JOB1",
+   "method": "ListArtifacts",
+   "url": "https://actions-results-receiver-production.githubapp.com/twirp/github.actions.results.api.v1.ArtifactService/ListArtifacts",
+   "request_body": {
+    "workflow_run_backend_id": "6512f505-1cdc-8563-9885-4d9c37d40eae",
+    "workflow_job_run_backend_id": "d7eac6be-386c-580d-b0e7-f03156967c19"
+   },
+   "status": 200,
+   "response_text": "{\"artifacts\":[{\"workflow_run_backend_id\":\"6512f505-1cdc-8563-9885-4d9c37d40eae\", \"workflow_job_run_backend_id\":\"d7eac6be-386c-580d-b0e7-f03156967c19\", \"database_id\":\"18407862753\", \"name\":\"bbtest-canary-sib1-f27aec\", \"size\":\"199\", \"created_at\":\"2027-01-01T15:06:06Z\", \"digest\":\"sha256:b9df0ee3af9c04b860ff9fa3d8f7f5c3e9e7af9e91dec0db09b77720001f1465\"}, {\"workflow_run_backend_id\":\"6512f505-1cdc-8563-9885-4d9c37d40eae\", \"workflow_job_run_backend_id\":\"bb7f62df-387a-5a23-8706-893b0f4999a2\", \"database_id\":\"18408960258\", \"name\":\"bbtest-canary-sib2-f27aec\", \"size\":\"199\", \"created_at\":\"2027-01-01T15:06:07Z\", \"digest\":\"sha256:36b8d3cc522303b69cbba274adf6bae7c9be56207e9d9c53daf056099a3afaf3\"}]}",
+   "ts": "2027-01-01T15:08:39Z",
+   "response_json": {
+    "artifacts": [
+     {
+      "workflow_run_backend_id": "6512f505-1cdc-8563-9885-4d9c37d40eae",
+      "workflow_job_run_backend_id": "d7eac6be-386c-580d-b0e7-f03156967c19",
+      "database_id": "18407862753",
+      "name": "bbtest-canary-sib1-f27aec",
+      "size": "199",
+      "created_at": "2027-01-01T15:06:06Z",
+      "digest": "sha256:b9df0ee3af9c04b860ff9fa3d8f7f5c3e9e7af9e91dec0db09b77720001f1465"
+     },
+     {
+      "workflow_run_backend_id": "6512f505-1cdc-8563-9885-4d9c37d40eae",
+      "workflow_job_run_backend_id": "bb7f62df-387a-5a23-8706-893b0f4999a2",
+      "database_id": "18408960258",
+      "name": "bbtest-canary-sib2-f27aec",
+      "size": "199",
+      "created_at": "2027-01-01T15:06:07Z",
+      "digest": "sha256:36b8d3cc522303b69cbba274adf6bae7c9be56207e9d9c53daf056099a3afaf3"
+     }
+    ]
+   }
+  },
+  {
+   "label": "B1_gsau_tok1_job2key_canary2",
+   "token": "TOKEN_JOB1",
+   "method": "GetSignedArtifactURL",
+   "url": "https://actions-results-receiver-production.githubapp.com/twirp/github.actions.results.api.v1.ArtifactService/GetSignedArtifactURL",
+   "request_body": {
+    "workflow_run_backend_id": "6512f505-1cdc-8563-9885-4d9c37d40eae",
+    "workflow_job_run_backend_id": "bb7f62df-387a-5a23-8706-893b0f4999a2",
+    "name": "bbtest-canary-sib2-f27aec"
+   },
+   "status": 200,
+   "response_text": "{\"signed_url\":\"https://productionresultssa4.blob.core.windows.net/actions-results/6512f505-1cdc-8563-9885-4d9c37d40eae/workflow-job-run-bb7f62df-387a-5a23-8706-893b0f4999a2/artifacts/cee1ddc605fa77be16705a93ba0bf5a430d4fe691d490f55dad4b1378c08f3e8.zip?rscd=attachment%3B+filename%3D%22bbtest-canary-sib2-f27aec.zip%22&rsct=application%2Fzip&se=2027-01-01T15%3A18%3A53Z&sig=QToBn%2FYJ%2BIYhr7rj2oKneHlDo4wYUyDKQ4mxLXcKDsk%3D&ske=2027-01-01T18%3A53%3A43Z&skoid=ca7593d4-ee42-46cd-af88-8b886a2f84eb&sks=b&skt=2027-01-01T14%3A53%3A43Z&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skv=2025-11-05&sp=r&spr=https&sr=b&st=2027-01-01T15%3A08%3A48Z&sv=2025-11-05\"}",
+   "ts": "2027-01-01T15:08:53Z",
+   "response_json": {
+    "signed_url": "https://productionresultssa4.blob.core.windows.net/actions-results/6512f505-1cdc-8563-9885-4d9c37d40eae/workflow-job-run-bb7f62df-387a-5a23-8706-893b0f4999a2/artifacts/cee1ddc605fa77be16705a93ba0bf5a430d4fe691d490f55dad4b1378c08f3e8.zip?rscd=attachment%3B+filename%3D%22bbtest-canary-sib2-f27aec.zip%22&rsct=application%2Fzip&se=2027-01-01T15%3A18%3A53Z&sig=QToBn%2FYJ%2BIYhr7rj2oKneHlDo4wYUyDKQ4mxLXcKDsk%3D&ske=2027-01-01T18%3A53%3A43Z&skoid=ca7593d4-ee42-46cd-af88-8b886a2f84eb&sks=b&skt=2027-01-01T14%3A53%3A43Z&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skv=2025-11-05&sp=r&spr=https&sr=b&st=2027-01-01T15%3A08%3A48Z&sv=2025-11-05"
+   }
+  },
+  {
+   "label": "B2_get_signed_url_tok1_for_canary2",
+   "method": "GET",
+   "url": "https://productionresultssa4.blob.core.windows.net/actions-results/6512f505-1cdc-8563-9885-4d9c37d40eae/workflow-job-run-bb7f62df-387a-5a23-8706-893b0f4999a2/artifacts/cee1ddc605fa77be16705a93ba0bf5a430d4fe691d490f55dad4b1378c08f3e8.zip?rscd=attachment%3B+filename%3D%22bbtest-canary-sib2-f27aec.zip%",
+   "status": 200,
+   "resp_len": 199,
+   "sha256": "36b8d3cc522303b69cbba274adf6bae7c9be56207e9d9c53daf056099a3afaf3",
+   "content_type": "application/zip",
+   "body_head": "PK\u0003\u0004\u0014\u0000\b\u0000\b\u0000\ufffdx!^\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u000f\u0000\u0000\u0000canary_job2.txtKJ*I-.QHN\ufffdK,\ufffdTH\u0002\ufffdt!<\ufffd\ufffd\ufffd$#\ufffd4#\ufffd\ufffd\ufffdd\u0005#\u0003#s]\u0003C]\u0003\ufffd\u0010CS+\u00033+\u0003\ufffd(.\u0000PK\u0007\b\ufffdh\ufffd7\u0000\u0000\u0000=\u0000\u0000\u0000PK\u0001\u0002",
+   "ts": "2027-01-01T15:08:53Z"
+  },
+  {
+   "label": "C1_list_tok1_job2_pair",
+   "token": "TOKEN_JOB1",
+   "method": "ListArtifacts",
+   "url": "https://actions-results-receiver-production.githubapp.com/twirp/github.actions.results.api.v1.ArtifactService/ListArtifacts",
+   "request_body": {
+    "workflow_run_backend_id": "6512f505-1cdc-8563-9885-4d9c37d40eae",
+    "workflow_job_run_backend_id": "bb7f62df-387a-5a23-8706-893b0f4999a2"
+   },
+   "status": 401,
+   "response_text": "{\"code\":\"unauthenticated\",\"msg\":\"invalid auth token\"}",
+   "ts": "2027-01-01T15:08:53Z",
+   "response_json": {
+    "code": "unauthenticated",
+    "msg": "invalid auth token"
+   }
+  },
+  {
+   "label": "D1_create_tok1_job2key",
+   "token": "TOKEN_JOB1",
+   "method": "CreateArtifact",
+   "url": "https://actions-results-receiver-production.githubapp.com/twirp/github.actions.results.api.v1.ArtifactService/CreateArtifact",
+   "request_body": {
+    "workflow_run_backend_id": "6512f505-1cdc-8563-9885-4d9c37d40eae",
+    "workflow_job_run_backend_id": "bb7f62df-387a-5a23-8706-893b0f4999a2",
+    "name": "bbtest-xjob-f9f456",
+    "version": 1,
+    "mime_type": "application/octet-stream"
+   },
+   "status": 401,
+   "response_text": "{\"code\":\"unauthenticated\",\"msg\":\"invalid auth token\"}",
+   "ts": "2027-01-01T15:08:53Z",
+   "response_json": {
+    "code": "unauthenticated",
+    "msg": "invalid auth token"
+   }
+  },
   {
    "label": "E1_delete_tok1_job2key_canary2",
    "token": "TOKEN_JOB1",
